@@ -1,0 +1,386 @@
+/* WP Chatbot UJDIH BPK Sultra Styles (Version 2) */
+
+:root {
+    --primary-color: #667eea;
+    --secondary-color: #764ba2;
+    --text-color: #333;
+    --border-color: #e1e5e9;
+    --shadow: 0 4px 20px rgba(0,0,0,0.15);
+    --transition: all 0.3s ease;
+}
+
+/* Widget Positioning */
+#wp-chatbot-widget {
+    position: fixed;
+    z-index: 9999;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.wp-chatbot-widget-bottom-right {
+    bottom: 20px;
+    right: 20px;
+}
+
+.wp-chatbot-widget-bottom-left {
+    bottom: 20px;
+    left: 20px;
+}
+
+.wp-chatbot-widget-top-right {
+    top: 20px;
+    right: 20px;
+}
+
+.wp-chatbot-widget-top-left {
+    top: 20px;
+    left: 20px;
+}
+
+/* Toggle Button */
+.wp-chatbot-toggle {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    animation: pulse 2s infinite;
+}
+
+.wp-chatbot-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Chat Container */
+.wp-chatbot-container {
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+    width: 350px;
+    height: 500px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+}
+
+.wp-chatbot-widget-top-right .wp-chatbot-container,
+.wp-chatbot-widget-top-left .wp-chatbot-container {
+    bottom: auto;
+    top: 70px;
+}
+
+.wp-chatbot-widget-bottom-left .wp-chatbot-container,
+.wp-chatbot-widget-top-left .wp-chatbot-container {
+    right: auto;
+    left: 0;
+}
+
+/* Header */
+.wp-chatbot-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.wp-chatbot-title strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 2px;
+}
+
+.wp-chatbot-title small {
+    opacity: 0.9;
+    font-size: 12px;
+}
+
+.wp-chatbot-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.wp-chatbot-btn-minimize,
+.wp-chatbot-btn-close {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.wp-chatbot-btn-minimize:hover,
+.wp-chatbot-btn-close:hover {
+    background: rgba(255,255,255,0.3);
+    transform: scale(1.1);
+}
+
+/* Messages Area */
+.wp-chatbot-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: #f8f9fa;
+}
+
+.wp-chatbot-message {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.wp-chatbot-message.user {
+    justify-content: flex-end;
+}
+
+.wp-chatbot-message-content {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    line-height: 1.4;
+    font-size: 14px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.wp-chatbot-message.bot .wp-chatbot-message-content {
+    background: white;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    border-bottom-left-radius: 6px;
+}
+
+.wp-chatbot-message.user .wp-chatbot-message-content {
+    background: var(--primary-color);
+    color: white;
+    border-bottom-right-radius: 6px;
+}
+
+/* Input Container */
+.wp-chatbot-input-container {
+    display: flex;
+    padding: 15px;
+    border-top: 1px solid var(--border-color);
+    background: white;
+    gap: 10px;
+}
+
+#wp-chatbot-input,
+#wp-chatbot-inline-input {
+    flex: 1;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 10px 15px;
+    font-size: 14px;
+    outline: none;
+    transition: var(--transition);
+}
+
+#wp-chatbot-input:focus,
+#wp-chatbot-inline-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+#wp-chatbot-send,
+#wp-chatbot-inline-send {
+    background: var(--primary-color);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: white;
+    transition: var(--transition);
+}
+
+#wp-chatbot-send:hover,
+#wp-chatbot-inline-send:hover {
+    background: var(--secondary-color);
+    transform: scale(1.1);
+}
+
+/* Footer */
+.wp-chatbot-footer {
+    padding: 10px 15px;
+    background: #f8f9fa;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.wp-chatbot-footer a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.wp-chatbot-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Inline Chatbot */
+.wp-chatbot-inline {
+    max-width: 100%;
+    width: 100%;
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.wp-chatbot-inline-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.wp-chatbot-inline-header h3 {
+    margin: 0 0 5px 0;
+    font-size: 18px;
+}
+
+.wp-chatbot-inline-header small {
+    opacity: 0.9;
+    font-size: 13px;
+}
+
+/* Loading Animation */
+.wp-chatbot-typing {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 16px;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    border-bottom-left-radius: 6px;
+    max-width: 60px;
+}
+
+.wp-chatbot-typing-dot {
+    width: 6px;
+    height: 6px;
+    background: #999;
+    border-radius: 50%;
+    animation: typing 1.4s infinite;
+}
+
+.wp-chatbot-typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.wp-chatbot-typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typing {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+    30% {
+        transform: translateY(-10px);
+        opacity: 1;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .wp-chatbot-container {
+        width: 320px;
+        height: 450px;
+    }
+    
+    .wp-chatbot-widget-bottom-right,
+    .wp-chatbot-widget-bottom-left {
+        bottom: 10px;
+    }
+    
+    .wp-chatbot-widget-bottom-right {
+        right: 10px;
+    }
+    
+    .wp-chatbot-widget-bottom-left {
+        left: 10px;
+    }
+    
+    .wp-chatbot-toggle {
+        width: 55px;
+        height: 55px;
+    }
+    
+    .wp-chatbot-message-content {
+        font-size: 13px;
+        max-width: 85%;
+    }
+}
+
+@media (max-width: 480px) {
+    .wp-chatbot-container {
+        width: calc(100vw - 20px);
+        height: 400px;
+        right: 10px !important;
+        left: 10px !important;
+    }
+    
+    .wp-chatbot-widget-bottom-left .wp-chatbot-container,
+    .wp-chatbot-widget-top-left .wp-chatbot-container {
+        left: 10px !important;
+    }
+}
+
+/* Accessibility */
+.wp-chatbot-toggle:focus,
+#wp-chatbot-send:focus,
+#wp-chatbot-input:focus,
+.wp-chatbot-btn-minimize:focus,
+.wp-chatbot-btn-close:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Hide scrollbar but keep functionality */
+.wp-chatbot-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.wp-chatbot-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.wp-chatbot-messages::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+}
+
+.wp-chatbot-messages::-webkit-scrollbar-thumb:hover {
+    background: #999;
+}

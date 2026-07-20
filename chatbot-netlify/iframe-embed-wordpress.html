@@ -1,0 +1,162 @@
+<!-- EMBED CODE untuk WordPress -->
+<!-- Copy kode di bawah ini dan paste ke halaman WordPress -->
+
+<style>
+.ujdih-iframe-chatbot {
+    position: fixed;
+    bottom: 20px;
+    left: 20px; /* Posisi di kiri agar tidak konflik dengan WhatsApp */
+    width: 380px;
+    height: 550px;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    z-index: 9999;
+    display: none;
+    transition: all 0.3s ease;
+}
+
+.ujdih-iframe-toggle {
+    position: fixed;
+    bottom: 20px;
+    left: 20px; /* Posisi di kiri */
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.ujdih-iframe-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.ujdih-iframe-toggle svg {
+    width: 28px;
+    height: 28px;
+    fill: white;
+}
+
+/* Responsif untuk mobile */
+@media (max-width: 768px) {
+    .ujdih-iframe-chatbot {
+        left: 10px;
+        right: 10px;
+        width: auto;
+        bottom: 10px;
+        height: 500px;
+    }
+    
+    .ujdih-iframe-toggle {
+        left: 10px;
+        bottom: 10px;
+    }
+}
+
+/* Pastikan tidak konflik dengan WhatsApp di kanan */
+.whatsapp-chat-button,
+.wa-float,
+.whatsapp-float {
+    right: 20px !important;
+    left: auto !important;
+}
+</style>
+
+<!-- Tombol toggle chatbot -->
+<button class="ujdih-iframe-toggle" onclick="toggleIframeChatbot()" title="Chat dengan UJDIH BPK Sultra">
+    <svg viewBox="0 0 24 24">
+        <path d="M20,2H4A2,2 0 0,0 2,4V22L6,18H20A2,2 0 0,0 22,16V4A2,2 0 0,0 20,2M6,9H18V11H6V9M14,14H6V12H14V14Z"/>
+    </svg>
+</button>
+
+<!-- Iframe chatbot -->
+<iframe 
+    id="ujdih-iframe-chatbot" 
+    class="ujdih-iframe-chatbot" 
+    src="https://ujdih-chatbot-sultra.netlify.app/"
+    title="UJDIH BPK Sultra Chatbot"
+    allow="camera; microphone"
+    loading="lazy">
+</iframe>
+
+<script>
+function toggleIframeChatbot() {
+    const iframe = document.getElementById('ujdih-iframe-chatbot');
+    const isVisible = iframe.style.display !== 'none';
+    
+    if (isVisible) {
+        iframe.style.display = 'none';
+    } else {
+        iframe.style.display = 'block';
+    }
+}
+
+// Close chatbot when clicking outside
+document.addEventListener('click', function(event) {
+    const iframe = document.getElementById('ujdih-iframe-chatbot');
+    const toggle = document.querySelector('.ujdih-iframe-toggle');
+    
+    if (!iframe.contains(event.target) && !toggle.contains(event.target)) {
+        if (iframe.style.display === 'block') {
+            iframe.style.display = 'none';
+        }
+    }
+});
+
+// Handle iframe messages (optional - for advanced features)
+window.addEventListener('message', function(event) {
+    // Verify origin for security
+    if (event.origin !== 'https://ujdih-chatbot-sultra.netlify.app') {
+        return;
+    }
+    
+    // Handle messages from iframe
+    if (event.data.type === 'chatbot-close') {
+        document.getElementById('ujdih-iframe-chatbot').style.display = 'none';
+    }
+});
+</script>
+
+<!-- 
+PANDUAN PENGGUNAAN:
+
+1. HOSTING DI NETLIFY:
+   - Upload file wordpress-homepage-with-chatbot.html ke Netlify
+   - Rename menjadi index.html
+   - Upload juga file faq_ujdih_bpk_sultra_fix.csv ke folder yang sama
+   - Domain akan menjadi: https://your-site-name.netlify.app/
+
+2. EMBED DI WORDPRESS:
+   - Copy seluruh kode di atas
+   - Paste ke WordPress dalam mode HTML/Text editor
+   - Update URL iframe src sesuai domain Netlify Anda
+   - Publish halaman
+
+3. KEUNTUNGAN IFRAME:
+   ✅ Tidak dibatasi fitur WordPress
+   ✅ Update chatbot tanpa edit WordPress
+   ✅ Loading independent
+   ✅ Keamanan lebih baik
+   ✅ Performa lebih optimal
+   ✅ Cross-domain communication
+   ✅ Mobile responsive
+
+4. CUSTOMIZATION:
+   - Ganti posisi (left/right) sesuai kebutuhan
+   - Adjust ukuran iframe
+   - Modify styling sesuai tema WordPress
+   - Update URL sesuai domain hosting
+
+CATATAN:
+- Chatbot di posisi KIRI untuk tidak konflik dengan WhatsApp
+- File CSV harus di folder yang sama dengan index.html
+- Pastikan CORS enabled di Netlify untuk akses CSV
+-->

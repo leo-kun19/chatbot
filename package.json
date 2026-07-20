@@ -1,0 +1,29 @@
+{
+    "name": "wp-chatbot",
+    "version": "1.0.0",
+    "description": "WordPress Chatbot Plugin - AI-ready chatbot untuk WordPress",
+    "main": "wp-chatbot.php",
+    "scripts": {
+        "dev": "echo 'Development server for WordPress plugin'",
+        "build": "echo 'Build assets if needed'",
+        "watch": "echo 'Watch for changes'",
+        "zip": "powershell Compress-Archive -Path * -DestinationPath wp-chatbot.zip -Force"
+    },
+    "keywords": [
+        "wordpress",
+        "chatbot",
+        "ai",
+        "plugin",
+        "customer-support"
+    ],
+    "author": "Developer",
+    "license": "GPL-2.0+",
+    "devDependencies": {},
+    "dependencies": {},
+    "wordpress": {
+        "requires": "5.0",
+        "tested": "6.4",
+        "requires_php": "7.4",
+        "stable_tag": "1.0.0"
+    }
+}

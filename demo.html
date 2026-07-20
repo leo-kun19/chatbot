@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Chatbot UJDIH BPK Sultra</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            text-align: center;
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: #667eea;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 10px;
+            transition: background 0.2s;
+        }
+        
+        .cta-button:hover {
+            background: #5a6fd8;
+        }
+        
+        .test-questions {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        
+        .question-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .question-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f1c40f;
+        }
+        
+        .question-list li:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">BPK</div>
+            <h1>Chatbot UJDIH BPK Perwakilan Sulawesi Tenggara</h1>
+            <p>Sistem Informasi Interaktif untuk Dokumentasi dan Informasi Hukum</p>
+        </div>
+        
+        <div class="info-box">
+            <h3>🤖 Tentang Chatbot Ini</h3>
+            <p>Chatbot ini dirancang khusus untuk memberikan informasi mengenai UJDIH (Unit Jaringan Dokumentasi dan Informasi Hukum) BPK Perwakilan Sulawesi Tenggara. Dataset yang digunakan berasal dari FAQ resmi website UJDIH BPK Sultra.</p>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">📚</div>
+                <h4>1.200+ FAQ</h4>
+                <p>Database lengkap pertanyaan dan jawaban seputar JDIH dan layanan BPK</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">🔍</div>
+                <h4>Pencarian Cerdas</h4>
+                <p>Algoritma pencarian yang dapat memahami konteks pertanyaan pengguna</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">💬</div>
+                <h4>Respon Real-time</h4>
+                <p>Jawaban instan tanpa perlu refresh halaman</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">📱</div>
+                <h4>Mobile Friendly</h4>
+                <p>Tampilan responsif yang optimal di semua perangkat</p>
+            </div>
+        </div>
+        
+        <div class="test-questions">
+            <h3>🧪 Contoh Pertanyaan untuk Testing</h3>
+            <p>Cobalah tanyakan hal-hal berikut untuk menguji kemampuan chatbot:</p>
+            <ul class="question-list">
+                <li><strong>Tentang JDIH:</strong> "Apa itu JDIH?" atau "Apa tujuan UJDIH?"</li>
+                <li><strong>Dokumen Hukum:</strong> "Bagaimana cara mencari peraturan?" atau "Jenis dokumen apa saja yang tersedia?"</li>
+                <li><strong>Layanan:</strong> "Apa itu SIRIKA?" atau "Bagaimana cara menghubungi BPK?"</li>
+                <li><strong>Fitur:</strong> "Apa saja fitur unggulan?" atau "Apakah ada galeri kegiatan?"</li>
+                <li><strong>Kontak:</strong> "Bagaimana cara menghubungi BPK Sultra?"</li>
+            </ul>
+        </div>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <h3>🚀 Cara Install di WordPress</h3>
+            <div style="background: #e8f4fd; padding: 20px; border-radius: 8px; margin: 20px 0; text-align: left;">
+                <h4>📁 Metode 1: Upload Manual</h4>
+                <ol>
+                    <li>Kompres folder plugin ini menjadi ZIP</li>
+                    <li>Login ke WordPress Admin → <strong>Plugins</strong> → <strong>Add New</strong></li>
+                    <li>Klik <strong>Upload Plugin</strong> → pilih file ZIP</li>
+                    <li>Klik <strong>Install Now</strong> → <strong>Activate</strong></li>
+                </ol>
+                
+                <h4>🔧 Metode 2: FTP/cPanel</h4>
+                <ol>
+                    <li>Upload folder ke: <code>/wp-content/plugins/wp-chatbot-ujdih/</code></li>
+                    <li>Login WordPress Admin → <strong>Plugins</strong></li>
+                    <li>Cari "WP Chatbot UJDIH" → klik <strong>Activate</strong></li>
+                </ol>
+                
+                <h4>⚙️ Konfigurasi</h4>
+                <ol>
+                    <li>Pergi ke menu <strong>Chatbot Settings</strong></li>
+                    <li>Enable Chatbot Widget: <strong>ON</strong></li>
+                    <li>Atur posisi dan warna sesuai keinginan</li>
+                    <li>Test dengan pertanyaan: <em>"Apa itu JDIH?"</em></li>
+                </ol>
+            </div>
+            
+            <a href="https://sultra.bpk.go.id/ujdih-perwakilan/" target="_blank" class="cta-button">
+                🌐 Kunjungi UJDIH BPK Sultra
+            </a>
+            
+            <a href="./INSTALL_WORDPRESS.md" target="_blank" class="cta-button" style="background: #28a745;">
+                📖 Panduan Lengkap Install
+            </a>
+            
+            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; color: #666; font-size: 14px;">
+                <p>Plugin ini menggunakan dataset FAQ dari website resmi UJDIH BPK Perwakilan Sulawesi Tenggara<br>
+                Website: <a href="https://sultra.bpk.go.id/ujdih-perwakilan/">https://sultra.bpk.go.id/ujdih-perwakilan/</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Simulasi Widget Chatbot (akan muncul otomatis saat diinstall di WordPress) -->
+    <div style="position: fixed; bottom: 20px; right: 20px; background: #667eea; color: white; padding: 15px 20px; border-radius: 25px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); cursor: pointer; z-index: 9999;">
+        💬 Chatbot UJDIH (Install di WordPress untuk aktif)
+    </div>
+</body>
+</html>
